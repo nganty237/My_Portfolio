@@ -508,10 +508,6 @@ textarea {
 }
 
 /* Overrides Dark Mode */
-:root[data-theme='dark'] .theme-logo {
-  filter: invert(1);
-}
-
 :root[data-theme='dark'] .hero-background {
   opacity: 0.8;
   -webkit-mask-image: linear-gradient(

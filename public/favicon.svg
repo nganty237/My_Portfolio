@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280">
   <style>
-    .bg { fill: #172333; stroke: #315fc4; stroke-width: 2.5; }
-    .txt { fill: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; font-size: 29px; font-weight: 800; letter-spacing: -0.04em; }
+    .bg { fill: #172333; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #0B0D17; stroke: #8AA4FF; stroke-width: 2.5; }
-      .txt { fill: #E8EAF3; }
+      .bg { fill: #0B0D17; }
     }
   </style>
-  <circle class="bg" cx="32" cy="32" r="30.5"/>
-  <text class="txt" x="32" y="42" text-anchor="middle">NG.</text>
+  <rect class="bg" width="280" height="280" rx="140"/>
+  <path d="M251 190C236 216 212 231 181 231C167.342 231 155.204 228.043 144.855 222.5H152.106L170.5 204.106V197.784C173.801 198.587 177.307 199 181 199C197 199 210 193 218 182V162H183L198 132H251V190Z" fill="#E8EAF3"/>
+  <path d="M123.5 124.964L110.622 102.618C113.718 93.1366 118.049 84.7816 123.5 77.7061V124.964Z" fill="#E8EAF3"/>
+  <path d="M181 51C209 51 232 62 247 85L222 108C212 91 199 83 181 83C177.307 83 173.801 83.4121 170.5 84.2148V51.6123C173.891 51.2066 177.392 51 181 51Z" fill="#E8EAF3"/>
+  <path d="M28 215V49L42 35H63L131 153V35H163V201L149 215H128L60 97V215H28Z" fill="#8AA4FF"/>
 </svg>

@@ -1,5 +1,6 @@
-<!-- ← remplacer par l'export Figma -->
-<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="24" cy="24" r="23" stroke="#111111" stroke-width="1.5"/>
-  <text x="24" y="28" text-anchor="middle" fill="#111111" font-family="Arial, sans-serif" font-size="14" font-weight="600">NG.</text>
+<svg width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M251 190C236 216 212 231 181 231C167.342 231 155.204 228.043 144.855 222.5H152.106L170.5 204.106V197.784C173.801 198.587 177.307 199 181 199C197 199 210 193 218 182V162H183L198 132H251V190Z" fill="#E8EAF3"/>
+  <path d="M123.5 124.964L110.622 102.618C113.718 93.1366 118.049 84.7816 123.5 77.7061V124.964Z" fill="#E8EAF3"/>
+  <path d="M181 51C209 51 232 62 247 85L222 108C212 91 199 83 181 83C177.307 83 173.801 83.4121 170.5 84.2148V51.6123C173.891 51.2066 177.392 51 181 51Z" fill="#E8EAF3"/>
+  <path d="M28 215V49L42 35H63L131 153V35H163V201L149 215H128L60 97V215H28Z" fill="#8AA4FF"/>
 </svg>
