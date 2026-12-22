@@ -21,7 +21,7 @@ export function Hero({ eyebrow, headline = [], subtitle, cvUrl, cvFilename, soci
   const photoSource = photo?.src ?? photo ?? ''
 
   return `
-    <section class="hero-section relative isolate overflow-hidden" data-hero>
+    <section id="home" data-spy="home" class="hero-section relative isolate overflow-hidden" data-hero>
       ${backgroundSource ? `<img class="hero-background pointer-events-none absolute inset-0 h-full w-full object-cover" src="${backgroundSource}" alt="" aria-hidden="true" data-hero-bg />` : ''}
       <canvas class="hero-starfield pointer-events-none absolute inset-0 h-full w-full" data-hero-starfield aria-hidden="true"></canvas>
       <div class="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 content-center gap-5 px-6 py-14 md:py-18">
@@ -37,14 +37,16 @@ export function Hero({ eyebrow, headline = [], subtitle, cvUrl, cvFilename, soci
         </div>
         <h1 class="display min-w-0 w-full max-w-full break-words text-ink" data-hero-item>${headlineMarkup}</h1>
         <p class="body-large min-w-0 max-w-2xl text-muted" data-hero-item>${subtitle ?? ''}</p>
+        <p class="availability-badge" data-hero-item><span class="availability-badge__dot" aria-hidden="true"></span>${t('availableBadge')}</p>
         <div class="hero-actions flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-5" data-hero-item>
+          ${Button({ label: t('contact'), href: '#contact', variant: 'primary', icon: 'arrow-right' })}
           ${Button({ label: t('downloadCv'), href: cvUrl ?? '#', variant: 'outline', icon: 'download', attrs: cvFilename ? `download="${cvFilename}"` : 'download' })}
           <div class="hero-socials flex items-center gap-2 self-start sm:self-auto" aria-label="${t('contactSocial')}">
             ${socialLinks}
           </div>
         </div>
         <div class="hero-selected-work mt-1" data-hero-item>
-          ${Button({ label: t('selectedWork'), href: '#selected-work', variant: 'outline', icon: 'arrow-down', attrs: 'data-scroll-to-work' })}
+          ${Button({ label: t('selectedWork'), href: '#projects', variant: 'outline', icon: 'arrow-down' })}
         </div>
       </div>
     </section>

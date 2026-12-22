@@ -10,12 +10,12 @@ export const principles = [
     description: 'Scripts, Docker and CI/CD remove repetitive steps and reduce human mistakes.',
   },
   {
-    icon: 'terminal',
+    icon: 'message-circle',
     title: 'I document as I go.',
     description: 'Clear READMEs, diagrams and commit messages help others, and future me, pick a project up fast.',
   },
   {
-    icon: 'arrow-right',
+    icon: 'send',
     title: 'I keep learning in public.',
     description: 'I share what I build and what I get wrong, then turn feedback into the next iteration.',
   },

@@ -144,11 +144,11 @@ textarea {
 }
 
 .language-select {
-  width: 4.65rem;
-  height: 2rem;
+  width: 5rem;
+  height: 2.75rem;
   appearance: none;
   padding: 0 1.25rem 0 1.6rem;
-  font: 500 0.7rem/1 var(--font-sans);
+  font: 500 0.8rem/1 var(--font-sans);
   cursor: pointer;
 }
 
@@ -371,7 +371,7 @@ textarea {
   isolation: isolate;
 }
 
-.mobile-menu nav a[aria-current='page'] {
+.mobile-menu nav a[aria-current='true'] {
   color: var(--color-accent);
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -687,4 +687,425 @@ button:focus:not(:focus-visible) {
   .display { font-size: clamp(2rem, 8vw, 2.25rem); line-height: 1.06; }
   .heading-3 { font-size: 1.25rem; }
   .body-large { font-size: 1.125rem; }
+}
+
+/* ───────── Single page : navigation, hero, compétences, fenêtre projet ───────── */
+
+.nav-link {
+  position: relative;
+  padding-block: 0.25rem;
+  transition: color 200ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover,
+.nav-link[aria-current='true'] {
+  color: var(--color-accent);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current='true']::after {
+  transform: scaleX(1);
+}
+
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+.hero-section {
+  display: grid;
+  align-content: center;
+  min-height: min(100svh, 52rem);
+}
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.12em 0.04em 0.16em;
+  margin: -0.12em -0.04em -0.16em;
+}
+
+.word-mask__inner {
+  display: inline-block;
+}
+
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface-strong) 80%, transparent);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+.availability-badge__dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.availability-badge__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: badge-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes badge-ping {
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+/* Bandes de compétences infinies */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee--reverse .marquee__track {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  gap: 1rem;
+  padding: 0 1rem 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.skill-chip:hover {
+  border-color: color-mix(in srgb, var(--brand, var(--color-accent)) 50%, var(--color-border));
+  color: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+.skill-chip:hover svg {
+  color: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee__track {
+    width: auto;
+    animation: none;
+  }
+
+  .marquee__group {
+    flex-wrap: wrap;
+  }
+
+  .marquee__group[aria-hidden='true'],
+  .skill-chip--dup {
+    display: none;
+  }
+}
+
+/* Fenêtre de détail projet : page plein écran qui s'ouvre depuis la carte (clip-path animé en JS) */
+.project-modal {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--color-background);
+  color: var(--color-ink);
+}
+
+.project-modal::backdrop {
+  background: transparent;
+}
+
+.project-modal__panel {
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.project-modal__x {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0.75rem 0.75rem -3.5rem auto;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.project-modal__x:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .availability-badge__dot::after {
+    animation: none;
+  }
+}
+
+/* ───────── Listes simples : compétences, certifications, méthode, projets ───────── */
+
+.toolkit-row,
+.cert-row {
+  display: grid;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding: 1.25rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.toolkit-row { grid-template-columns: 13rem 1fr; }
+.cert-row { grid-template-columns: 9rem 1fr auto; transition: padding 350ms cubic-bezier(0.16, 1, 0.3, 1), background-color 250ms ease; }
+
+a.cert-row:hover,
+a.cert-row:focus-visible {
+  padding-inline: 1.25rem;
+  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+}
+
+.cert-row__arrow {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-ink);
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), background-color 250ms ease, border-color 250ms ease, color 250ms ease;
+}
+
+a.cert-row:hover .cert-row__arrow {
+  transform: rotate(45deg);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+@media (max-width: 40rem) {
+  .toolkit-row { grid-template-columns: 1fr; }
+  .cert-row { grid-template-columns: 1fr auto; }
+  .cert-row > :first-child { grid-column: 1 / -1; }
+}
+
+/* Vitrine projets : texte à gauche, cartes « swipées » à droite pendant le scroll */
+.showcase__stage {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  min-height: calc(100svh - 5rem);
+  padding-block: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .showcase__stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 4rem; }
+}
+
+.showcase__captions,
+.showcase__deck {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.showcase__captions > li,
+.showcase__deck > li {
+  grid-area: 1 / 1;
+}
+
+.showcase__deck > li {
+  will-change: transform;
+}
+
+.project-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: var(--color-card);
+  box-shadow: 0 30px 60px -30px rgb(23 35 51 / 35%);
+}
+
+.project-card__media {
+  aspect-ratio: 1200 / 760;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.project-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__stage { display: block; min-height: 0; }
+  .showcase__captions,
+  .showcase__deck { gap: 2rem; }
+  .showcase__captions > li,
+  .showcase__deck > li { grid-area: auto; }
+  .showcase__deck { margin-top: 2rem; }
+}
+
+/* ───────── Identité visuelle commune : fond, pastilles d'icône, listes ───────── */
+
+/* Le quadrillage du hero se prolonge, très discret, sur toute la page. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(60rem 36rem at 90% 0%, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 70%),
+    linear-gradient(color-mix(in srgb, var(--color-accent) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 6%, transparent) 1px, transparent 1px);
+  background-size: auto, 66px 66px, 66px 66px;
+}
+
+.icon-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 25%, var(--color-border));
+  border-radius: 50%;
+  background: var(--color-accent-subtle);
+  color: var(--color-accent);
+  transition: background-color 250ms ease, color 250ms ease, transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.principle-row {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 18rem) 1fr;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  padding: 1.75rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  transition: padding 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.principle-row:hover { padding-left: 1.25rem; }
+
+.principle-row:hover .icon-badge,
+.interest-item:hover .icon-badge {
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+.interests-grid {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.interest-item {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 48rem) {
+  .interests-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .interest-item { padding: 2rem 1.5rem 2rem 0; border-bottom: 0; }
+  .interest-item + .interest-item { padding-left: 1.5rem; border-left: 1px solid var(--color-border); }
+}
+
+@media (max-width: 48rem) {
+  .principle-row { grid-template-columns: 2.75rem 1fr; }
+  .principle-row p { grid-column: 1 / -1; }
+}
+
+/* Lien d'évitement : visible uniquement au clavier */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-background);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform 200ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: none;
 }

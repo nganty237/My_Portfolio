@@ -44,10 +44,11 @@ export const socials = [
 ]
 
 export const nav = [
-  { label: 'Home', href: '/index.html' },
-  { label: 'About', href: '/about.html' },
-  { label: 'Projects', href: '/projects.html' },
-  { label: 'Contact', href: '/contact.html' },
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export const contactInfo = [

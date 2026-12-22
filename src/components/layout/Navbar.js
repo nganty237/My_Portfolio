@@ -10,15 +10,9 @@ function loadAnimations() {
 }
 
 function navigationLinks(className = '') {
-  const currentPath = location.pathname === '/' ? '/index.html' : location.pathname
-
-  return nav.map(({ label, href }) => {
-    const isActive = currentPath === href
-    const currentAttribute = isActive ? ' aria-current="page"' : ''
-    const activeClassName = isActive ? 'text-accent underline underline-offset-8' : 'text-ink'
-
-    return `<a class="${className} ${activeClassName}" href="${href}"${currentAttribute}>${t(label.toLowerCase())}</a>`
-  }).join('')
+  return nav.map(({ label, href }) => (
+    `<a class="nav-link ${className} text-ink" href="${href}" data-nav-link="${href.slice(1)}">${t(label.toLowerCase())}</a>`
+  )).join('')
 }
 
 export function Navbar() {
@@ -28,7 +22,7 @@ export function Navbar() {
   return `
     <header class="site-header sticky top-0 z-40 bg-transparent" data-site-header>
       <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a class="flex items-center gap-3 font-display text-2xl text-ink" href="/index.html" aria-label="${name}, ${getLocale() === 'fr' ? 'retour à l’accueil' : 'back to home'}">
+        <a class="flex items-center gap-3 font-display text-2xl text-ink" href="#home" aria-label="${name}, ${getLocale() === 'fr' ? 'retour à l’accueil' : 'back to home'}">
           ${logoSource ? `<img class="theme-logo size-10" src="${logoSource}" alt="" aria-hidden="true" />` : '<span>NG.</span>'}
         </a>
 
@@ -44,12 +38,12 @@ export function Navbar() {
           </button>
         </div>
       </div>
-
+      <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
     </header>
 
     <div id="mobile-menu" class="mobile-menu fixed inset-0 z-50 hidden overflow-y-auto px-6 py-4" data-menu aria-hidden="true">
       <div class="flex items-center justify-between">
-        <a class="font-display text-2xl text-ink" href="/index.html">${logoSource ? `<img class="theme-logo size-10" src="${logoSource}" alt="" aria-hidden="true" />` : 'NG.'}</a>
+        <a class="font-display text-2xl text-ink" href="#home" data-menu-link aria-label="${name}">${logoSource ? `<img class="theme-logo size-10" src="${logoSource}" alt="" aria-hidden="true" />` : 'NG.'}</a>
         <div class="flex items-center gap-2">
           ${ThemeToggle('inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface-strong text-ink transition hover:border-accent hover:text-accent focus:outline-2 focus:outline-offset-2 focus:outline-ink')}
           <button class="inline-flex size-10 items-center justify-center rounded-full text-ink focus:outline-2 focus:outline-offset-2 focus:outline-ink" type="button" data-menu-close aria-label="${t('menuClose')}">
@@ -105,6 +99,7 @@ function unlockPageScroll() {
   Object.assign(document.body.style, bodyStyles)
   document.documentElement.style.overflow = rootOverflow
   window.scrollTo(0, scrollY)
+  document.dispatchEvent(new CustomEvent('portfolio:menuclosed'))
 }
 
 export function initNavbar() {
@@ -152,7 +147,6 @@ export function initNavbar() {
     })
     navbarInitialized = true
   }
-  loadAnimations().then(({ initPageAnimations }) => initPageAnimations())
 }
 
 export default Navbar

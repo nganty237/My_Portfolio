@@ -10,7 +10,7 @@ export function ProjectDetail({ project, nextProject }) {
       <p class="label mb-4 text-accent">${t('categoryProject')}</p>
       <h1 class="heading-1 max-w-3xl">${t('projectNotFound')}</h1>
       <p class="body-large mt-5 max-w-2xl text-muted">${t('projectNotFoundBody')}</p>
-      <div class="mt-8">${Button({ label: t('allProjects'), href: '/projects.html', variant: 'outline', icon: 'arrow-left' })}</div>
+      <div class="mt-8">${Button({ label: t('allProjects'), variant: 'outline', icon: 'arrow-left', attrs: 'data-project-close' })}</div>
     </section>`
 
   const {
@@ -147,13 +147,13 @@ export function ProjectDetail({ project, nextProject }) {
       </section>
     </div>` : ''
   const nextProjectMarkup = nextProject ? `
-    <a class="group mt-10 block py-5 transition hover:text-accent" href="/project.html?slug=${encodeURIComponent(nextProject.id)}">
+    <a class="group mt-10 block py-5 transition hover:text-accent" href="#project/${encodeURIComponent(nextProject.id)}">
       <p class="label text-muted">${t('nextProject')} <span class="text-accent">→</span></p>
       <h2 class="heading-2 mt-2 transition group-hover:text-accent">${nextProject.title}</h2>
     </a>` : ''
   return `
     <article class="mx-auto max-w-5xl px-6 py-8 md:py-12">
-      <div>${Button({ label: t('allProjects'), href: '/projects.html', variant: 'outline', icon: 'arrow-left' })}</div>
+      <div>${Button({ label: t('allProjects'), variant: 'outline', icon: 'arrow-left', attrs: 'data-project-close' })}</div>
       <header class="mt-10 max-w-4xl md:mt-12" data-page-header>
         <p class="label text-accent">${eyebrow}</p>
         <h1 class="heading-2 mt-3">${title}</h1>

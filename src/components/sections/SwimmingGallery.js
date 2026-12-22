@@ -56,14 +56,12 @@ export function SwimmingGallery() {
 
   return Section({
     id: 'training-moments',
-    className: '',
+    eyebrow: t('momentsEyebrow'),
+    title: t('swimmingGalleryTitle'),
+    lead: t('swimmingGalleryIntro'),
     children: `
-      <header class="mb-6 max-w-2xl" data-page-header>
-        <h2 class="heading-2 max-w-[17ch] text-balance">${t('swimmingGalleryTitle')}</h2>
-        <p class="body mt-3 max-w-[34rem] text-muted">${t('swimmingGalleryIntro')}</p>
-      </header>
       <div class="w-full" data-swim-reveal>
-        <button type="button" class="swimming-gallery-toggle group inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-subtle px-4 py-2 text-sm font-medium text-accent shadow-xs transition hover:border-accent/50 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" data-swim-toggle aria-expanded="false" aria-controls="swimming-gallery-photos">
+        <button type="button" class="swimming-gallery-toggle group inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-subtle px-5 py-3 text-sm font-medium text-accent shadow-xs transition hover:border-accent/50 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" data-swim-toggle aria-expanded="false" aria-controls="swimming-gallery-photos">
           <span class="transition-transform duration-200 group-hover:scale-110" data-swim-toggle-icon>${Icon('expand', { size: 16 })}</span><span data-swim-toggle-label>${t('swimmingViewPhotos')}</span>
         </button>
         <div id="swimming-gallery-photos" class="mt-4 grid grid-rows-[0fr] opacity-0 -translate-y-2 transition-all duration-200 ease-out" data-swim-panel aria-hidden="true" inert>

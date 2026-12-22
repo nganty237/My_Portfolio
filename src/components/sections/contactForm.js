@@ -1,33 +1,8 @@
-import '../style.css'
-import { initCtaFooter } from '../components/layout/CtaFooter.js'
-import { Page } from '../components/layout/Page.js'
-import { initNavbar } from '../components/layout/Navbar.js'
-import { ContactPanel } from '../components/sections/ContactPanel.js'
-import { sendMessage } from '../services/contactService.js'
-import { getLocalizedProfile } from '../i18n/content.js'
-import { setDocumentMetadata, t } from '../i18n/index.js'
-import { validateContact } from '../utils/validators.js'
+import { sendMessage } from '../../services/contactService.js'
+import { t } from '../../i18n/index.js'
+import { validateContact } from '../../utils/validators.js'
 
-const app = document.querySelector('#app')
-
-function render(preserveFormValues = false) {
-  const previousValues = preserveFormValues
-    ? Object.fromEntries(new FormData(document.querySelector('[data-contact-form]') ?? document.createElement('form')))
-    : null
-  app.innerHTML = Page({ children: ContactPanel({ contactInfo: getLocalizedProfile().contactInfo }) })
-  setDocumentMetadata('contact')
-  initNavbar()
-  initCtaFooter()
-  bindContactForm()
-  if (previousValues) {
-    const form = document.querySelector('[data-contact-form]')
-    for (const [name, value] of Object.entries(previousValues)) {
-      if (form.elements[name]) form.elements[name].value = value
-    }
-  }
-}
-
-function bindContactForm() {
+export function bindContactForm() {
   const form = document.querySelector('[data-contact-form]')
   if (!form) return
   const submitButton = form.querySelector('[data-submit-button]')
@@ -108,6 +83,3 @@ function bindContactForm() {
     }
   })
 }
-
-render()
-document.addEventListener('portfolio:localechange', () => render(true))
