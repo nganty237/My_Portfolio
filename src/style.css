@@ -661,14 +661,12 @@ button:focus:not(:focus-visible) {
 }
 
 @media (max-width: 640px) {
-  .hero-actions,
-  .hero-selected-work {
+  .hero-actions {
     width: 100%;
     max-width: 28rem;
   }
 
-  .hero-actions > a,
-  .hero-selected-work > a {
+  .hero-actions > a {
     width: 100%;
     justify-content: center;
   }

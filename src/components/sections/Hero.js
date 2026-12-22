@@ -45,9 +45,6 @@ export function Hero({ eyebrow, headline = [], subtitle, cvUrl, cvFilename, soci
             ${socialLinks}
           </div>
         </div>
-        <div class="hero-selected-work mt-1" data-hero-item>
-          ${Button({ label: t('selectedWork'), href: '#projects', variant: 'outline', icon: 'arrow-down' })}
-        </div>
       </div>
     </section>
   `
