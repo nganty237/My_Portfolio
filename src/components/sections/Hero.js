@@ -1,5 +1,5 @@
 import heroBackground from '../../assets/Grillage bleu-blanc.svg'
-import portraitPhoto from '../../assets/nganty.jpeg'
+import portraitPhoto from '../../assets/nganty-avatar.webp'
 import { Button } from '../ui/Button.js'
 import { Icon } from '../ui/Icon.js'
 import { t } from '../../i18n/index.js'
@@ -30,7 +30,7 @@ export function Hero({ eyebrow, headline = [], subtitle, cvUrl, cvFilename, soci
           ${photoSource ? `
             <div class="relative shrink-0">
             <div class="size-14 sm:size-16 md:size-20 overflow-hidden rounded-full border-2 border-border bg-surface-strong shadow-md ring-2 ring-accent/20 transition-transform duration-300 hover:scale-105 hover:ring-accent/40">
-                <img class="h-full w-full object-cover object-top" src="${photoSource}" alt="${t('portraitAlt')}" width="80" height="80" loading="eager" />
+                <img class="h-full w-full object-cover object-top" src="${photoSource}" alt="${t('portraitAlt')}" width="80" height="80" loading="eager" fetchpriority="high" decoding="async" />
               </div>
             </div>
           ` : ''}

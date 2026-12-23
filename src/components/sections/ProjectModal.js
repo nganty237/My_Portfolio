@@ -1,6 +1,7 @@
 import { getLocalizedProjects } from '../../i18n/content.js'
 import { t } from '../../i18n/index.js'
-import { gsap, prefersReducedMotion } from '../../utils/animations.js'
+import { prefersReducedMotion } from '../../utils/dom.js'
+import { gsap } from '../../utils/animations.js'
 import { Icon } from '../ui/Icon.js'
 import { ProjectDetail } from './ProjectDetail.js'
 

@@ -43,9 +43,8 @@ export function SwimmingGallery() {
         alt=""
         width="${width}"
         height="${height}"
-        loading="eager"
+        loading="lazy"
         decoding="async"
-        fetchpriority="low"
       />
       <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-black/10"></span>
       <span aria-hidden="true" class="absolute left-3 top-3 text-xs font-semibold tracking-wide text-white drop-shadow">0${index + 1}</span>

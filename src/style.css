@@ -730,18 +730,6 @@ button:focus:not(:focus-visible) {
   min-height: min(100svh, 52rem);
 }
 
-.word-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding: 0.12em 0.04em 0.16em;
-  margin: -0.12em -0.04em -0.16em;
-}
-
-.word-mask__inner {
-  display: inline-block;
-}
-
 .availability-badge {
   display: inline-flex;
   align-items: center;
@@ -1106,4 +1094,28 @@ body::before {
 
 .skip-link:focus-visible {
   transform: none;
+}
+
+/* Entrée du hero en CSS pur : s'exécute dès le premier affichage, sans attendre le JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-section [data-hero-item] {
+    animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-section [data-hero-item]:nth-child(2) { animation-delay: 0.08s; }
+  .hero-section [data-hero-item]:nth-child(3) { animation-delay: 0.16s; }
+  .hero-section [data-hero-item]:nth-child(4) { animation-delay: 0.24s; }
+  .hero-section [data-hero-item]:nth-child(5) { animation-delay: 0.32s; }
+
+  .hero-background {
+    animation: hero-fade 1.2s ease-out both;
+  }
+}
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(1.5rem); }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
 }

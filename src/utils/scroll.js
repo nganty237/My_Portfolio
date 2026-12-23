@@ -1,14 +1,16 @@
-import { gsap, prefersReducedMotion } from './animations.js'
+import { prefersReducedMotion } from './dom.js'
 
 const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'contact']
 const HEADER_OFFSET = 64
 
-export function scrollToSection(id, { instant = false } = {}) {
+export async function scrollToSection(id, { instant = false } = {}) {
   const target = document.getElementById(id)
   if (!target) return
   const y = id === 'home' ? 0 : target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET
-  if (instant || prefersReducedMotion()) window.scrollTo(0, y)
-  else gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 1, ease: 'power3.inOut' })
+  if (instant || prefersReducedMotion()) return window.scrollTo(0, y)
+  // GSAP n'est chargé qu'au premier défilement animé.
+  const { gsap } = await import('./animations.js')
+  gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 1, ease: 'power3.inOut' })
 }
 
 /** Les liens #section défilent en douceur (une seule fois pour toute la vie de la page). */

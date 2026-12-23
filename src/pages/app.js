@@ -8,21 +8,22 @@ import { bindContactForm } from '../components/sections/contactForm.js'
 import { Hero } from '../components/sections/Hero.js'
 import { Interests } from '../components/sections/Interests.js'
 import { Principles } from '../components/sections/Principles.js'
-import { initProjectModal, refreshProjectModal } from '../components/sections/ProjectModal.js'
 import { ProjectShowcase } from '../components/sections/ProjectShowcase.js'
 import { initSwimmingGallery, SwimmingGallery } from '../components/sections/SwimmingGallery.js'
 import { Toolkit } from '../components/sections/Toolkit.js'
 import { Section } from '../components/ui/Section.js'
 import { getLocalizedProfile, getLocalizedProjects, getLocalizedToolkit } from '../i18n/content.js'
 import { setDocumentMetadata, t } from '../i18n/index.js'
-import { initPageAnimations, killPageAnimations } from '../utils/animations.js'
 import { initCardBackground } from '../utils/cardBackground.js'
-import { initProjectShowcase } from '../utils/projectShowcase.js'
 import { initAnchorScroll, initScrollSpy, scrollToSection } from '../utils/scroll.js'
 
 const app = document.querySelector('#app')
 let disposeStarfield
 let disposeScrollSpy
+let motion
+
+/** Les animations se chargent en différé : la page s'affiche d'abord, sans attendre GSAP. */
+const loadMotion = () => (motion ? Promise.resolve(motion) : import('../utils/motion.js').then((module) => (motion = module)))
 
 function render({ firstRender = false } = {}) {
   const profile = getLocalizedProfile()
@@ -32,7 +33,7 @@ function render({ firstRender = false } = {}) {
 
   disposeStarfield?.()
   disposeScrollSpy?.()
-  killPageAnimations()
+  motion?.stopMotion()
 
   app.innerHTML = `
     <a class="skip-link" href="#main-content">${t('skipToContent')}</a>
@@ -80,15 +81,12 @@ function render({ firstRender = false } = {}) {
     window.scrollTo(0, scrollY)
   }
   // Au changement de langue, le contenu reste visible : pas de nouvelle entrée en scène.
-  // Le pin de la vitrine est créé en premier : les triggers situés plus bas se calculent après son espacement.
-  initProjectShowcase()
-  initPageAnimations({ instant: !firstRender })
+  loadMotion().then((module) => module.startMotion({ instant: !firstRender }))
 }
 
 initAnchorScroll()
 render({ firstRender: true })
-initProjectModal()
 document.addEventListener('portfolio:localechange', () => {
   render()
-  refreshProjectModal()
+  motion?.refreshProjectModal()
 })

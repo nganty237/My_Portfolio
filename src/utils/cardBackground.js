@@ -132,6 +132,16 @@ export function initCardBackground(canvas, { showAnimatedGrid = true } = {}) {
     }
   }
 
+  // Inutile d'animer le ciel étoilé quand il est hors de l'écran.
+  const visibility = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !document.hidden && !motionPreference.matches) start()
+    else {
+      cancelAnimationFrame(frameId)
+      frameId = 0
+    }
+  })
+  visibility.observe(canvas)
+
   const onResize = () => resize()
   window.addEventListener('resize', onResize, { passive: true })
   document.addEventListener('visibilitychange', onVisibilityChange)
@@ -140,6 +150,7 @@ export function initCardBackground(canvas, { showAnimatedGrid = true } = {}) {
   if (!motionPreference.matches) start()
 
   return () => {
+    visibility.disconnect()
     cancelAnimationFrame(frameId)
     window.removeEventListener('resize', onResize)
     document.removeEventListener('visibilitychange', onVisibilityChange)

@@ -23,7 +23,7 @@ export function AboutIntro({ about = {}, bio = [], contactInfo = [], cvUrl = '',
     : ''
   const restMarkup = rest.map((paragraph) => `<p>${paragraph}</p>`).join('')
   const imageMarkup = image
-    ? `<img class="h-full w-full object-cover object-center" src="${image}" alt="${imageAlt}" loading="eager" fetchpriority="high" width="1200" height="1500" />`
+    ? `<img class="h-full w-full object-cover object-center" src="${image}" alt="${imageAlt}" loading="lazy" width="1200" height="1500" />`
     : `<div class="flex h-full min-h-80 items-center justify-center bg-surface-strong px-6 text-center text-muted" role="img" aria-label="${imageAlt}">${t('photoComing')}</div>`
 
   return `

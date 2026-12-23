@@ -1,4 +1,5 @@
-import { gsap, prefersReducedMotion } from './animations.js'
+import { prefersReducedMotion } from './dom.js'
+import { gsap } from './animations.js'
 
 const HEADER_OFFSET = 72 // px : hauteur du header collant
 const SCROLL_PER_CARD = 85 // % de hauteur d'écran défilés pour passer d'un projet au suivant
@@ -46,7 +47,7 @@ export function initProjectShowcase() {
       timeline.to(card, { ...depthOf(offset), opacity: 1, duration: 1, ease: 'power2.inOut' }, step)
     })
     timeline
-      .to(captions[step], { autoAlpha: 0, y: -28, duration: 0.4, ease: 'power2.in' }, step + 0.1)
-      .to(captions[step + 1], { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, step + 0.55)
+      .to(captions[step], { autoAlpha: 0, y: -28, duration: 0.35, ease: 'power2.in' }, step + 0.1)
+      .to(captions[step + 1], { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, step + 0.5)
   }
 }

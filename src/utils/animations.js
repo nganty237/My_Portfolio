@@ -1,15 +1,9 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
+import { prefersReducedMotion } from './dom.js'
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
-
-/**
- * Checks if the user prefers reduced motion
- */
-export const prefersReducedMotion = () => {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
 
 /** Draws a connected particle trail and expanding ripples on mouse clicks. */
 export function initCursorTrail() {
@@ -333,30 +327,6 @@ export function killPageAnimations() {
   gsap.killTweensOf(document.querySelectorAll('#app *'))
 }
 
-/** Découpe le titre du hero en mots masqués pour une entrée « ligne par ligne ». */
-function splitHeadline(headline) {
-  headline.setAttribute('aria-label', headline.textContent.trim())
-  const walk = (node) => {
-    [...node.childNodes].forEach((child) => {
-      if (child.nodeType === Node.ELEMENT_NODE) return walk(child)
-      if (child.nodeType !== Node.TEXT_NODE || !child.textContent.trim()) return
-      const fragment = document.createDocumentFragment()
-      child.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part) return
-        if (/^\s+$/.test(part)) return fragment.append(' ')
-        const mask = document.createElement('span')
-        mask.className = 'word-mask'
-        mask.setAttribute('aria-hidden', 'true')
-        mask.innerHTML = `<span class="word-mask__inner">${part}</span>`
-        fragment.append(mask)
-      })
-      child.replaceWith(fragment)
-    })
-  }
-  walk(headline)
-  return headline.querySelectorAll('.word-mask__inner')
-}
-
 /** Accélère les bandes de compétences selon la vitesse de défilement (un seul tween réutilisé). */
 function initMarqueeVelocity() {
   const animations = [...document.querySelectorAll('.marquee__track')]
@@ -409,18 +379,6 @@ export function initPageAnimations({ instant = false } = {}) {
       ease: 'none',
       scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
     })
-  }
-
-  // Entrée du hero
-  if (hero && !instant) {
-    const headline = hero.querySelector('h1')
-    const words = headline ? splitHeadline(headline) : []
-    const items = hero.querySelectorAll('[data-hero-item]:not(h1)')
-    const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
-    timeline.from('[data-site-header]', { opacity: 0, y: -16, duration: 0.5 }, 0)
-    if (heroBackground) timeline.from(heroBackground, { opacity: 0, scale: 1.05, duration: 1 }, 0)
-    if (words.length) timeline.from(words, { yPercent: 115, duration: 0.9, stagger: 0.05 }, 0.15)
-    timeline.from(items, { opacity: 0, y: 22, duration: 0.7, stagger: 0.08 }, 0.4)
   }
 
   // Apparitions au scroll
